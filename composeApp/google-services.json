@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "210185995821",
+    "project_id": "mobilebankingapp-492c8",
+    "storage_bucket": "mobilebankingapp-492c8.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:210185995821:android:652d9e206edc0896c09aa4",
+        "android_client_info": {
+          "package_name": "com.dara.mobilebankingapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyCoYZOtPtbR6a_doW4F6cdjleSi-K5Sn8g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
