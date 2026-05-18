@@ -3,7 +3,7 @@ package com.dara.mobilebankingapp
 import com.dara.mobilebankingapp.domain.SavingsGoal
 import com.dara.mobilebankingapp.domain.Transaction
 import com.dara.mobilebankingapp.domain.buildSpendingInsights
-import com.dara.mobilebankingapp.domain.createDemoJwtSession
+import com.dara.mobilebankingapp.domain.createLocalAuthSession
 import com.dara.mobilebankingapp.domain.formatCurrency
 import com.dara.mobilebankingapp.domain.goalProgress
 import com.dara.mobilebankingapp.domain.LoanAccount
@@ -55,7 +55,7 @@ class ComposeAppCommonTest {
 
     @Test
     fun createsDisplayableJwtSession() {
-        val session = createDemoJwtSession("Dara", "account", "password")
+        val session = createLocalAuthSession("Dara", "account", "password")
 
         assertEquals("Dara", session.userName)
         assertEquals("account", session.userId)
@@ -69,7 +69,7 @@ class ComposeAppCommonTest {
     @Test
     fun createsStableFirestoreSafeUserId() {
         assertEquals("account_id", "Account ID".toStableUserId())
-        assertEquals("demo_user", "   ".toStableUserId())
+        assertEquals("local_user", "   ".toStableUserId())
     }
 
     @Test

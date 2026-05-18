@@ -49,7 +49,7 @@ fun BankingScaffold(
         modifier = Modifier
             .fillMaxSize()
             .background(MaterialTheme.colorScheme.background)
-        .safeContentPadding(),
+            .safeContentPadding(),
     ) {
         TopBar(session, darkMode, onDarkModeChange, onLogout)
         EventBanner(eventMessage)

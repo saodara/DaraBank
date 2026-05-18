@@ -10,7 +10,7 @@ data class AuthSession(
     val expiresAt: String,
 )
 
-fun createDemoJwtSession(
+fun createLocalAuthSession(
     userName: String,
     email: String,
     authMethod: String,
@@ -20,10 +20,10 @@ fun createDemoJwtSession(
     val safeName = userName.ifBlank { "Dara" }
     val normalizedEmail = email.trim().lowercase()
     val normalizedPhone = phoneNumber.trim()
-    val identity = normalizedEmail.ifBlank { normalizedPhone.ifBlank { "demo_user" } }
+    val identity = normalizedEmail.ifBlank { normalizedPhone.ifBlank { "local_user" } }
     val header = "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9"
-    val payload = "demo-${safeName.lowercase().replace(" ", "-")}-$authMethod"
-    val signature = "demo-signature"
+    val payload = "local-${safeName.lowercase().replace(" ", "-")}-$authMethod"
+    val signature = "local-signature"
 
     return AuthSession(
         userId = identity.toStableUserId(),
@@ -47,7 +47,7 @@ fun String.toStableUserId(): String {
         }
         .joinToString("")
         .trim('_')
-        .ifBlank { "demo_user" }
+        .ifBlank { "local_user" }
 }
 
 fun maskedToken(token: String): String {

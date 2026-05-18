@@ -1,9 +1,8 @@
 package com.dara.mobilebankingapp.domain
 
 import dev.gitlive.firebase.Firebase
-import dev.gitlive.firebase.auth.FacebookAuthProvider
+import dev.gitlive.firebase.auth.AuthCredential
 import dev.gitlive.firebase.auth.FirebaseUser
-import dev.gitlive.firebase.auth.GoogleAuthProvider
 import dev.gitlive.firebase.auth.PhoneAuthProvider
 import dev.gitlive.firebase.auth.auth
 
@@ -79,22 +78,6 @@ class FirebaseAuthStore {
         )
     }
 
-    suspend fun signInWithGoogleToken(idToken: String, accessToken: String = ""): AuthResult {
-        if (idToken.isBlank() && accessToken.isBlank()) {
-            return AuthResult.Error("Google sign-in needs a Google ID token or access token.")
-        }
-        val credential = GoogleAuthProvider.credential(
-            idToken = idToken.ifBlank { null },
-            accessToken = accessToken.ifBlank { null },
-        )
-        return signInWithCredential("google", credential)
-    }
-
-    suspend fun signInWithFacebookToken(accessToken: String): AuthResult {
-        if (accessToken.isBlank()) return AuthResult.Error("Facebook sign-in needs an access token.")
-        return signInWithCredential("facebook", FacebookAuthProvider.credential(accessToken))
-    }
-
     suspend fun signInWithPhoneCode(phoneNumber: String, verificationId: String, smsCode: String): AuthResult {
         val normalizedPhone = normalizePhoneNumber(phoneNumber)
             ?: return AuthResult.Error("Enter a valid phone number.")
@@ -103,25 +86,6 @@ class FirebaseAuthStore {
 
         val credential = PhoneAuthProvider(auth).credential(verificationId, smsCode)
         return signInWithCredential("phone", credential, fallbackPhone = normalizedPhone)
-    }
-
-    suspend fun signInWithCustomToken(customToken: String): AuthResult {
-        if (customToken.isBlank()) {
-            return AuthResult.Error("Other provider sign-in needs a Firebase custom token.")
-        }
-
-        return runCatching {
-            auth.signInWithCustomToken(customToken)
-        }.fold(
-            onSuccess = { result ->
-                result.user?.toAuthSession(
-                    fallbackName = "Mobile Customer",
-                    provider = "custom",
-                )?.let(AuthResult::Success)
-                    ?: AuthResult.Error("Firebase did not return a user account.")
-            },
-            onFailure = { AuthResult.Error(it.toAuthMessage("Custom provider sign-in failed")) },
-        )
     }
 
     suspend fun sendPasswordReset(email: String): AuthResult {
@@ -140,7 +104,7 @@ class FirebaseAuthStore {
 
     private suspend fun signInWithCredential(
         provider: String,
-        credential: dev.gitlive.firebase.auth.AuthCredential,
+        credential: AuthCredential,
         fallbackPhone: String = "",
     ): AuthResult {
         return runCatching {

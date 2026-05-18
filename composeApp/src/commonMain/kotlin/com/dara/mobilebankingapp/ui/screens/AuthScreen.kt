@@ -248,7 +248,7 @@ fun AuthScreen(
                     onClick = {
                         loading = true
                         scope.launch {
-                            handleAuthResult(AuthResult.Error("Biometric unlock must be connected after sign-in is saved on device."))
+                            handleAuthResult(AuthResult.Error("Sign in first, then enable biometric login in Security settings."))
                         }
                     },
                     modifier = Modifier.fillMaxWidth(),
@@ -258,53 +258,6 @@ fun AuthScreen(
                     border = BorderStroke(1.dp, BrandLine),
                 ) {
                     Text("Use Fingerprint / Face ID")
-                }
-                OutlinedButton(
-                    onClick = {
-                        loading = true
-                        scope.launch {
-                            handleAuthResult(AuthResult.Error("Google sign-in needs the native Google account picker before release."))
-                        }
-                    },
-                    modifier = Modifier.fillMaxWidth(),
-                    enabled = !loading,
-                    shape = RoundedCornerShape(8.dp),
-                    colors = ButtonDefaults.outlinedButtonColors(contentColor = BrandBlue),
-                    border = BorderStroke(1.dp, BrandBlue),
-                ) {
-                    Text("Continue with Google")
-                }
-                Row(horizontalArrangement = Arrangement.spacedBy(8.dp), modifier = Modifier.fillMaxWidth()) {
-                    OutlinedButton(
-                        onClick = {
-                            loading = true
-                            scope.launch {
-                                handleAuthResult(AuthResult.Error("Facebook sign-in needs the native Facebook login flow before release."))
-                            }
-                        },
-                        modifier = Modifier.weight(1f),
-                        enabled = !loading,
-                        shape = RoundedCornerShape(8.dp),
-                        colors = ButtonDefaults.outlinedButtonColors(contentColor = BrandBlue),
-                        border = BorderStroke(1.dp, BrandLine),
-                    ) {
-                        Text("Facebook")
-                    }
-                    OutlinedButton(
-                        onClick = {
-                            loading = true
-                            scope.launch {
-                                handleAuthResult(AuthResult.Error("Other providers need backend verification before release."))
-                            }
-                        },
-                        modifier = Modifier.weight(1f),
-                        enabled = !loading,
-                        shape = RoundedCornerShape(8.dp),
-                        colors = ButtonDefaults.outlinedButtonColors(contentColor = BrandBlue),
-                        border = BorderStroke(1.dp, BrandLine),
-                    ) {
-                        Text("Other")
-                    }
                 }
                 Text(message, color = BrandMuted, fontSize = 13.sp)
                 TextButton(
